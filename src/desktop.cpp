@@ -229,21 +229,20 @@ class $modify(PauseLayer) {
 };
 
 class $modify(PlayLayer) {
-	void pauseGame(bool p0) {
-		WindowsZoomManager::get()->onPause();
-		PlayLayer::pauseGame(p0);
-	}
+    void pauseGame(bool p0) {
+        WindowsZoomManager::get()->onPause();
+        PlayLayer::pauseGame(p0);
+    }
 
-	void startGame() {
-		WindowsZoomManager::get()->onResume();
-		PlayLayer::startGame();
-	}
+    void startGame() {
+        WindowsZoomManager::get()->onResume();
+        PlayLayer::startGame();
+    }
 
-	bool init(GJGameLevel* level, bool dontCreateObjects) {
-    WindowsZoomManager::get()->onResume();
-    return PlayLayer::init(level, dontCreateObjects);
-}
-	}
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        WindowsZoomManager::get()->onResume();
+        return PlayLayer::init(level, dontCreateObjects);
+    }
 };
 
 class $modify(CCScheduler) {
